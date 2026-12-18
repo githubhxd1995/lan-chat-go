@@ -1,0 +1,14 @@
+services:
+  chat:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    ports:
+      - "1111:1111"
+    volumes:
+      - chat-data:/app/data
+      - ./config.yaml:/app/config.yaml:ro
+      - ./certs:/app/certs:ro
+    restart: unless-stopped
+volumes:
+  chat-data:

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="light" />
+    <title>LAN Chat</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main id="loginPage">
+      <form id="login" class="stack">
+        <div class="brand"><i data-icon="logo"></i> LAN Chat</div>
+        <h1>登录工作区</h1>
+        <label
+          >用户名<input
+            name="username"
+            required
+            autocomplete="username"
+            placeholder="输入你的账号"
+        /></label>
+        <label
+          >密码<input
+            type="password"
+            name="password"
+            required
+            autocomplete="current-password"
+            placeholder="输入密码"
+        /></label>
+        <div class="row remember-row">
+          <label class="row"
+            ><input
+              type="checkbox"
+              id="rememberPassword"
+              aria-describedby="rememberHint"
+            />记住密码</label
+          >
+          <small id="rememberHint">本设备 30 天免登录</small>
+        </div>
+        <button class="primary">登录</button>
+        <small>仅限受邀成员使用 · 请联系管理员获取账号</small>
+      </form>
+    </main>
+    <main id="workspace" hidden>
+      <aside>
+        <div class="brand"><i data-icon="logo"></i> LAN Chat</div>
+        <div id="contacts"></div>
+        <footer>
+          <button id="profileBtn" title="个人设置"></button>
+          <button id="adminBtn" title="管理工作区" data-icon="users"></button>
+          <button id="logout" title="退出登录" data-icon="logout"></button>
+        </footer>
+      </aside>
+      <section id="room">
+        <header>
+          <button id="back" data-icon="back" title="切换会话"></button>
+          <div class="grow">
+            <h2 id="title"></h2>
+            <small id="status"></small>
+          </div>
+          <button id="find" data-icon="search" title="搜索当前会话"></button>
+        </header>
+        <form id="search" hidden>
+          <input
+            type="search"
+            placeholder="搜索当前会话的文字消息"
+            aria-label="搜索当前会话"
+            maxlength="128"
+          />
+          <button class="primary">搜索</button>
+          <button
+            type="button"
+            id="clear"
+            data-icon="close"
+            title="结束搜索"
+          ></button>
+        </form>
+        <div id="history" tabindex="0" aria-label="消息记录">
+          <button id="older">加载更早的消息</button>
+          <div id="messages"></div>
+        </div>
+        <button id="latest" hidden>↓ 返回最新消息</button>
+        <form id="compose">
+          <section id="picker" hidden aria-label="表情选择">
+            <div class="row">
+              <button type="button" data-tab="stickers" aria-pressed="true">
+                表情包
+              </button>
+              <button type="button" data-tab="emojis" aria-pressed="false">
+                Emoji
+              </button>
+            </div>
+            <div id="stickers"></div>
+            <div id="emojis" hidden></div>
+          </section>
+          <div id="xHint" class="row" hidden>
+            <small class="grow"
+              >发现 X 链接。提取时将向 FxTwitter 提交帖子编号。</small
+            >
+            <button type="button" id="extractX">提取媒体</button>
+          </div>
+          <div id="context"></div>
+          <textarea
+            id="text"
+            rows="2"
+            maxlength="4000"
+            aria-label="输入消息"
+            placeholder="输入消息，或粘贴截图…"
+          ></textarea>
+          <div class="row">
+            <button
+              type="button"
+              id="attach"
+              title="添加附件"
+              data-icon="attach"
+            ></button>
+            <button
+              type="button"
+              id="smile"
+              aria-label="表情与表情包"
+              title="表情与表情包"
+              aria-controls="picker"
+              aria-expanded="false"
+              data-icon="smile"
+            ></button>
+            <input type="file" id="file" hidden />
+            <small class="grow" id="expiry"></small>
+            <small class="hint">Shift + Enter 换行</small>
+            <button id="send" class="primary">
+              发送 <i data-icon="send"></i>
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+    <dialog id="settings">
+      <header>
+        <h2 class="grow" id="dialogTitle"></h2>
+        <button id="close" title="关闭" data-icon="close"></button>
+      </header>
+      <div id="profile" hidden>
+        <form class="stack" id="personal">
+          <label>昵称<input name="nickname" required maxlength="32" /></label>
+          <label
+            >更换头像<input
+              type="file"
+              name="avatar"
+              accept="image/png,image/jpeg,image/webp"
+          /></label>
+          <button class="primary">保存资料</button>
+        </form>
+        <hr />
+        <form class="stack" id="password">
+          <label
+            >原密码<input
+              type="password"
+              name="old_password"
+              required
+              autocomplete="current-password"
+          /></label>
+          <label
+            >新密码<input
+              type="password"
+              name="password"
+              required
+              autocomplete="new-password"
+          /></label>
+          <button>修改密码</button>
+        </form>
+        <hr />
+        <button id="notify">启用通知（隐藏正文）</button>
+      </div>
+      <div id="admin" hidden>
+        <div id="members"></div>
+        <form class="stack" id="create">
+          <h3>添加成员</h3>
+          <input
+            aria-label="用户名"
+            name="username"
+            placeholder="用户名"
+            required
+            autocomplete="off"
+          />
+          <input
+            aria-label="昵称"
+            name="nickname"
+            placeholder="昵称"
+            required
+          />
+          <input
+            aria-label="初始密码"
+            name="password"
+            type="password"
+            placeholder="初始密码"
+            required
+            autocomplete="new-password"
+          />
+          <button class="primary">创建账号</button>
+        </form>
+        <hr />
+        <form class="stack" id="retention">
+          <label
+            >消息和附件保留天数（1–365）<input
+              type="number"
+              min="1"
+              max="365"
+              name="retention_days"
+              required
+          /></label>
+          <button>更新保留期限</button>
+        </form>
+      </div>
+    </dialog>
+    <dialog id="xDialog" aria-label="提取 X 媒体">
+      <header>
+        <strong class="grow">X 媒体</strong
+        ><button id="xClose" aria-label="关闭" data-icon="close"></button>
+      </header>
+      <div id="xDestination" class="clip"></div>
+      <small id="xStatus" role="status"></small>
+      <div id="xItems"></div>
+    </dialog>
+    <dialog id="viewer" aria-label="图片预览">
+      <div class="row">
+        <span id="imageName" class="grow clip"></span>
+        <button id="zoom" type="button" aria-pressed="false">放大</button>
+        <a id="saveImage" download>下载</a>
+        <button
+          id="closeImage"
+          type="button"
+          data-icon="close"
+          aria-label="关闭预览"
+          autofocus
+        ></button>
+      </div>
+      <div id="imageStage"><img id="fullImage" alt="" /></div>
+    </dialog>
+    <div id="toast" role="status" popover="manual"></div>
+  </body>
+</html>

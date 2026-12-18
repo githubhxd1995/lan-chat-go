@@ -1,0 +1,10 @@
+# 默认监听所有网卡。可填写固定内网地址，如 192.168.1.100:1111
+listen: ":1111"
+data_dir: data
+max_mb: 16
+# 两项都留空时自动生成本机自签名证书
+cert_file: ""
+key_file: ""
+
+# 设为 true 完全禁用公开 X 帖子的媒体提取
+disable_x_media: false

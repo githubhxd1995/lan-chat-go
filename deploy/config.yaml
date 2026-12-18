@@ -1,0 +1,4 @@
+listen: ":1111"
+data_dir: data
+cert_file: certs/server.crt
+key_file: certs/server.key
